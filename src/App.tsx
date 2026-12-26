@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   Download,
   Eye,
+  Maximize2,
   PencilLine,
   RotateCcw,
   Upload,
@@ -88,7 +89,7 @@ const viewports: Viewports = [
   { width: 1280, height: 'auto', icon: 'Monitor', label: '桌面' },
   { width: 768, height: 'auto', icon: 'Tablet', label: '平板' },
   { width: 375, height: 'auto', icon: 'Smartphone', label: '手机' },
-  { width: '100%', height: 'auto', icon: 'Maximize2', label: '自适应' },
+  { width: '100%', height: 'auto', icon: <Maximize2 size={15} />, label: '自适应' },
 ]
 
 export default function App() {
@@ -239,6 +240,7 @@ export default function App() {
                 <button
                   id="btn-open-preview"
                   type="button"
+                  title="切换为整页纯净预览"
                   className="gp-tool-btn gp-tool-btn--accent-outline"
                   onClick={() => setMode('preview')}
                 >
@@ -248,29 +250,32 @@ export default function App() {
                 <button
                   id="btn-export-json"
                   type="button"
+                  title="导出布局 JSON"
                   className="gp-tool-btn"
                   onClick={handleExportJson}
                 >
                   <Download size={14} />
-                  <span>导出 JSON</span>
+                  <span>导出</span>
                 </button>
                 <button
                   id="btn-import-json"
                   type="button"
+                  title="导入布局 JSON"
                   className="gp-tool-btn"
                   onClick={() => fileInputRef.current?.click()}
                 >
                   <Upload size={14} />
-                  <span>导入 JSON</span>
+                  <span>导入</span>
                 </button>
                 <button
                   id="btn-reset-layout"
                   type="button"
+                  title="恢复默认模板"
                   className="gp-tool-btn"
                   onClick={handleReset}
                 >
                   <RotateCcw size={14} />
-                  <span>恢复默认</span>
+                  <span>重置</span>
                 </button>
                 {children}
               </div>
