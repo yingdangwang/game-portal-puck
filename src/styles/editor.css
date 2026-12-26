@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Editor Shell, Custom Right-Panel Fields, Header Toolbar & Preview Mode Bar
+   ========================================================================== */
+
+.gp-editor-root {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Action Buttons inside Puck's top toolbar */
+.gp-toolbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gp-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid #d7dce3;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.gp-tool-btn:hover {
+  background: #f3f5f8;
+  border-color: #bcc4d0;
+}
+
+.gp-tool-btn--primary {
+  background: #e04428;
+  border-color: #e04428;
+  color: #ffffff;
+}
+
+.gp-tool-btn--primary:hover {
+  background: #c5361d;
+  border-color: #c5361d;
+}
+
+.gp-tool-btn--accent-outline {
+  border-color: rgba(224, 68, 40, 0.35);
+  color: #c5361d;
+  background: rgba(224, 68, 40, 0.06);
+}
+
+.gp-tool-btn--accent-outline:hover {
+  background: rgba(224, 68, 40, 0.13);
+}
+
+/* Full-Page Live Preview Top Bar */
+.gp-preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #14171d;
+  color: #f4f5f7;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.gp-preview-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gp-preview-tag {
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: #e04428;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gp-preview-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Custom Field: Cover Image Uploader */
+.gp-img-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gp-img-preview-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px dashed #cbd2dc;
+  background: #f6f7f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.gp-img-preview-box:hover,
+.gp-img-preview-box--dragging {
+  border-color: #e04428;
+  background: #fff6f4;
+}
+
+.gp-img-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gp-img-preview-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  font-size: 12px;
+  text-align: center;
+  padding: 12px;
+}
+
+.gp-img-actions-row {
+  display: flex;
+  gap: 6px;
+}
+
+.gp-img-upload-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd2dc;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.gp-img-upload-btn:hover {
+  background: #f3f5f8;
+  border-color: #9aa5b4;
+}
+
+.gp-img-clear-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gp-img-clear-btn:hover {
+  color: #dc2626;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.gp-img-url-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 12px;
+  color: #111827;
+  background: #ffffff;
+}
+
+.gp-img-url-input:focus {
+  outline: 2px solid rgba(224, 68, 40, 0.25);
+  border-color: #e04428;
+}
+
+.gp-img-gallery-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.gp-img-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gp-img-thumb-btn {
+  position: relative;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  cursor: pointer;
+  background: #e5e7eb;
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.gp-img-thumb-btn:hover {
+  transform: scale(1.03);
+}
+
+.gp-img-thumb-btn--active {
+  border-color: #e04428;
+}
+
+.gp-img-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Custom Field: Color Tone Swatch Picker */
+.gp-tone-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gp-tone-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid #d7dce3;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.gp-tone-btn:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.gp-tone-btn--active {
+  border-color: #e04428;
+  background: rgba(224, 68, 40, 0.06);
+  color: #b91c1c;
+}
+
+.gp-tone-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gp-tone-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+/* Status Toast */
+.gp-toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 120;
+  background: #14171d;
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  animation: gp-toast-in 200ms ease-out;
+}
+
+@keyframes gp-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

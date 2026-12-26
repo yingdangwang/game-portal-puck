@@ -1,0 +1,1185 @@
+/* ==========================================================================
+   Gaming Portal Canvas & Preview Styles (Synced into Puck iframe & Render)
+   ========================================================================== */
+
+.gp-shell {
+  min-height: 100vh;
+  background: var(--gp-bg);
+  color: var(--gp-ink);
+  font-family: var(--gp-font-sans);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Site Top Navigation Header */
+.gp-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--gp-surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gp-border);
+}
+
+.gp-site-header-inner {
+  width: 100%;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.gp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--gp-ink);
+  flex-shrink: 0;
+}
+
+.gp-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gp-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gp-nav-link {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gp-ink-secondary);
+  transition: background var(--gp-transition), color var(--gp-transition);
+}
+
+.gp-nav-link:hover {
+  background: var(--gp-surface-subtle);
+  color: var(--gp-ink);
+}
+
+.gp-site-main {
+  flex: 1;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.gp-site-footer {
+  border-top: 1px solid var(--gp-border);
+  background: var(--gp-surface);
+  color: var(--gp-ink-muted);
+  font-size: 13px;
+}
+
+.gp-site-footer-inner {
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Shared Section Container */
+.gp-section {
+  background: var(--gp-bg);
+  color: var(--gp-ink);
+  border-radius: var(--gp-radius);
+  padding: 24px;
+  border: 1px solid var(--gp-border);
+  transition: background var(--gp-transition), border-color var(--gp-transition);
+}
+
+.gp-section-flush {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.gp-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.gp-section-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--gp-ink);
+}
+
+.gp-section-subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--gp-ink-secondary);
+}
+
+.gp-section-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gp-ink-muted);
+  background: var(--gp-surface-subtle);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Grid Columns (2 / 3 / 4 / 5) */
+.gp-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.gp-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gp-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gp-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gp-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Aspect Ratio Media Frames */
+.gp-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--gp-surface-subtle);
+}
+
+.gp-ratio-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.gp-ratio-21-9 {
+  aspect-ratio: 21 / 9;
+}
+
+.gp-ratio-3-4 {
+  aspect-ratio: 3 / 4;
+}
+
+.gp-ratio-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.gp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   1. Announcement Bar (公告条)
+   ========================================================================== */
+.gp-announcement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--gp-surface);
+  color: var(--gp-ink);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  padding: 12px 18px;
+  box-shadow: var(--gp-shadow-sm);
+}
+
+.gp-announcement--compact {
+  padding: 8px 14px;
+}
+
+.gp-announcement-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.gp-announcement-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.gp-announcement-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gp-ink);
+  line-height: 1.45;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gp-announcement-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--gp-surface-subtle);
+  color: var(--gp-ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--gp-transition), color var(--gp-transition);
+}
+
+.gp-announcement-action:hover {
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+}
+
+/* ==========================================================================
+   2. Hero Carousel (大图轮播海报)
+   ========================================================================== */
+.gp-hero {
+  position: relative;
+  border-radius: var(--gp-radius);
+  overflow: hidden;
+  background: #14161a;
+  box-shadow: var(--gp-shadow-md);
+}
+
+.gp-hero-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.gp-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 14, 18, 0.88) 0%,
+    rgba(12, 14, 18, 0.42) 48%,
+    rgba(12, 14, 18, 0.14) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 36px 40px;
+}
+
+.gp-hero-content {
+  max-width: 640px;
+  color: #ffffff;
+}
+
+.gp-hero-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 12px;
+}
+
+.gp-hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.gp-hero-subtitle {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.gp-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform var(--gp-transition), background var(--gp-transition);
+}
+
+.gp-hero-cta:hover {
+  background: var(--gp-accent-hover);
+  transform: translateY(-1px);
+}
+
+.gp-hero-arrows {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  right: 16px;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gp-hero-arrow {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 18, 24, 0.52);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background var(--gp-transition), transform var(--gp-transition);
+}
+
+.gp-hero-arrow:hover {
+  background: rgba(15, 18, 24, 0.82);
+  transform: scale(1.05);
+}
+
+.gp-hero-dots {
+  position: absolute;
+  bottom: 18px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gp-hero-dot {
+  width: 24px;
+  height: 5px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.36);
+  cursor: pointer;
+  transition: width var(--gp-transition), background var(--gp-transition);
+}
+
+.gp-hero-dot--active {
+  width: 38px;
+  background: var(--gp-accent);
+}
+
+/* ==========================================================================
+   3. Mini Game Card Wall (小游戏卡片墙)
+   ========================================================================== */
+.gp-game-card {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--gp-shadow-sm);
+  transition: transform var(--gp-transition), box-shadow var(--gp-transition);
+}
+
+.gp-game-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--gp-shadow-md);
+}
+
+.gp-game-card:hover .gp-media img {
+  transform: scale(1.04);
+}
+
+.gp-card-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(18, 21, 26, 0.78);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.gp-card-rating {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-game-body {
+  padding: 14px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.gp-game-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--gp-ink-muted);
+}
+
+.gp-game-genre {
+  font-weight: 700;
+  color: var(--gp-accent);
+}
+
+.gp-game-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--gp-ink);
+}
+
+.gp-game-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gp-ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.gp-game-footer {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gp-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gp-game-players {
+  font-size: 12px;
+  color: var(--gp-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-game-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: var(--gp-accent-soft);
+  color: var(--gp-accent);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background var(--gp-transition), color var(--gp-transition);
+}
+
+.gp-game-play-btn:hover {
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+}
+
+/* ==========================================================================
+   4. MMO Deep Review Cards (网游深度评测卡)
+   ========================================================================== */
+.gp-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gp-review-card {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  overflow: hidden;
+  box-shadow: var(--gp-shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.gp-review-card--magazine {
+  display: grid;
+  grid-template-columns: minmax(260px, 40%) 1fr;
+}
+
+.gp-review-media {
+  position: relative;
+  background: var(--gp-surface-subtle);
+  overflow: hidden;
+}
+
+.gp-review-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gp-score-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+  box-shadow: var(--gp-shadow-md);
+}
+
+.gp-score-number {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-score-label {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+.gp-review-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gp-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gp-review-platform {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gp-accent);
+  background: var(--gp-accent-soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.gp-review-author {
+  font-size: 12px;
+  color: var(--gp-ink-muted);
+}
+
+.gp-review-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--gp-ink);
+}
+
+.gp-review-verdict {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--gp-ink-secondary);
+}
+
+.gp-review-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: auto;
+}
+
+.gp-point-box {
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.gp-point-box--pro {
+  background: var(--gp-positive-soft);
+  color: var(--gp-ink);
+}
+
+.gp-point-box--con {
+  background: var(--gp-negative-soft);
+  color: var(--gp-ink);
+}
+
+.gp-point-heading {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.gp-point-box--pro .gp-point-heading {
+  color: var(--gp-positive);
+}
+
+.gp-point-box--con .gp-point-heading {
+  color: var(--gp-negative);
+}
+
+/* ==========================================================================
+   5. News & Editorial Feed (图文资讯流)
+   ========================================================================== */
+.gp-news-featured-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.gp-news-lead {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--gp-shadow-sm);
+}
+
+.gp-news-lead-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.gp-news-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gp-news-side-item {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 14px;
+  align-items: center;
+  box-shadow: var(--gp-shadow-sm);
+  transition: transform var(--gp-transition), box-shadow var(--gp-transition);
+}
+
+.gp-news-side-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--gp-shadow-md);
+}
+
+.gp-news-side-thumb {
+  border-radius: calc(var(--gp-radius) * 0.6);
+  overflow: hidden;
+}
+
+.gp-news-card {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--gp-shadow-sm);
+  transition: transform var(--gp-transition), box-shadow var(--gp-transition);
+}
+
+.gp-news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--gp-shadow-md);
+}
+
+.gp-news-card-body {
+  padding: 15px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.gp-news-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--gp-ink-muted);
+  flex-wrap: wrap;
+}
+
+.gp-news-cat {
+  color: var(--gp-accent);
+  font-weight: 700;
+}
+
+.gp-news-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--gp-ink);
+}
+
+.gp-news-lead .gp-news-title {
+  font-size: 20px;
+}
+
+.gp-news-excerpt {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--gp-ink-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   6. Video Trailer Showcase (视频预告栏)
+   ========================================================================== */
+.gp-video-card {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  overflow: hidden;
+  box-shadow: var(--gp-shadow-sm);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  transition: transform var(--gp-transition), box-shadow var(--gp-transition);
+}
+
+.gp-video-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--gp-shadow-md);
+}
+
+.gp-video-card:hover .gp-media img {
+  transform: scale(1.04);
+}
+
+.gp-video-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 14, 18, 0.64) 0%, rgba(12, 14, 18, 0.14) 60%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gp-video-play-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--gp-accent);
+  color: var(--gp-accent-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--gp-shadow-md);
+  transition: transform var(--gp-transition);
+}
+
+.gp-video-card:hover .gp-video-play-circle {
+  transform: scale(1.08);
+}
+
+.gp-video-duration {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(12, 14, 18, 0.84);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-video-body {
+  padding: 14px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gp-video-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--gp-ink);
+}
+
+.gp-video-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--gp-ink-muted);
+}
+
+/* Video Modal */
+.gp-video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(12, 14, 18, 0.76);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gp-video-modal {
+  width: min(820px, 100%);
+  background: #14171d;
+  color: #f4f5f7;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--gp-shadow-lg);
+}
+
+.gp-video-modal-head {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gp-video-modal-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gp-video-modal-close {
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gp-video-modal-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0b0d11;
+}
+
+.gp-video-modal-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.gp-video-modal-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.gp-video-modal-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+
+.gp-video-modal-fallback-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   7. Split Promo Banners (分栏横幅)
+   ========================================================================== */
+.gp-banner-overlay-card {
+  position: relative;
+  border-radius: var(--gp-radius);
+  overflow: hidden;
+  box-shadow: var(--gp-shadow-sm);
+  display: block;
+}
+
+.gp-banner-overlay-card:hover .gp-media img {
+  transform: scale(1.04);
+}
+
+.gp-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 14, 18, 0.86) 0%,
+    rgba(12, 14, 18, 0.34) 55%,
+    rgba(12, 14, 18, 0.12) 100%
+  );
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+}
+
+.gp-banner-split-card {
+  background: var(--gp-surface);
+  border: 1px solid var(--gp-border);
+  border-radius: var(--gp-radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  box-shadow: var(--gp-shadow-sm);
+}
+
+.gp-banner-split-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gp-banner-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gp-accent);
+}
+
+.gp-banner-overlay-card .gp-banner-eyebrow {
+  color: #fbbf24;
+}
+
+.gp-banner-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.gp-banner-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  opacity: 0.88;
+}
+
+.gp-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gp-accent);
+}
+
+.gp-banner-overlay-card .gp-banner-cta {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Desktop 1280 / Tablet 768 / Mobile 375)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .gp-site-main {
+    padding: 16px 16px 40px;
+    gap: 20px;
+  }
+
+  .gp-section {
+    padding: 18px;
+  }
+
+  .gp-cols-5,
+  .gp-cols-4,
+  .gp-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gp-review-card--magazine {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-news-featured-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-banner-split-card {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-hero-scrim {
+    padding: 24px 24px 44px;
+  }
+}
+
+@media (max-width: 560px) {
+  .gp-site-header-inner {
+    padding: 12px 14px;
+  }
+
+  .gp-nav {
+    display: none;
+  }
+
+  .gp-site-main {
+    padding: 12px 12px 32px;
+    gap: 16px;
+  }
+
+  .gp-section {
+    padding: 14px;
+  }
+
+  .gp-section-title {
+    font-size: 18px;
+  }
+
+  .gp-cols-5,
+  .gp-cols-4,
+  .gp-cols-3,
+  .gp-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-review-points {
+    grid-template-columns: 1fr;
+  }
+
+  .gp-news-side-item {
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+  }
+
+  .gp-announcement {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gp-hero-stage {
+    min-height: 240px;
+  }
+
+  .gp-hero-scrim {
+    padding: 18px 18px 42px;
+  }
+
+  .gp-hero-arrows {
+    display: none;
+  }
+}
